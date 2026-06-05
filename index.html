@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadbury — Pehli Baar Toh Daro Mat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --purple: #2d1454;
+  --deep: #1a0a33;
+  --gold: #c9922a;
+  --gold-light: #e8b84b;
+  --cream: #faf5eb;
+  --warm: #f5ede0;
+  --text: #1e0e3a;
+  --muted: #7a6a8a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.nav-dots {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+.nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(45,20,84,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-dot.active { background: var(--gold); transform: scale(1.4); }
+
+.slide {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* COVER */
+.slide-cover {
+  background: var(--deep);
+  align-items: center;
+  text-align: center;
+  padding: 80px 40px;
+}
+.slide-cover::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,146,42,0.15) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+.cover-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; animation: fadeUp 1s ease 0.2s both; }
+.cover-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 8vw, 88px); font-weight: 700; color: white; line-height: 1.05; position: relative; z-index: 1; animation: fadeUp 1s ease 0.4s both; }
+.cover-title em { color: var(--gold-light); font-style: italic; display: block; }
+.cover-sub { margin-top: 24px; font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase; animation: fadeUp 1s ease 0.6s both; position: relative; z-index: 1; }
+.cover-divider { width: 60px; height: 1px; background: var(--gold); margin: 28px auto; animation: fadeUp 1s ease 0.8s both; position: relative; z-index: 1; }
+.cover-meta { font-size: 12px; color: rgba(255,255,255,0.3); animation: fadeUp 1s ease 1s both; position: relative; z-index: 1; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* PROBLEM */
+.slide-problem { background: var(--warm); padding: 80px 10vw; }
+.slide-number { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.slide-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 700; line-height: 1.1; color: var(--purple); margin-bottom: 40px; }
+.slide-heading em { font-style: italic; color: var(--gold); }
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; }
+.problem-card { background: white; border-radius: 3px; padding: 28px; border-top: 3px solid var(--purple); }
+.problem-card.gold-top { border-top-color: var(--gold); }
+.problem-card h3 { font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.problem-card p { font-size: 15px; line-height: 1.7; color: var(--text); }
+.stat-big { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 700; color: var(--purple); line-height: 1; margin-bottom: 6px; }
+.stat-note { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 4px; }
+
+/* INSIGHT */
+.slide-insight { background: var(--purple); padding: 80px 10vw; position: relative; }
+.slide-insight::after { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 400px; color: rgba(255,255,255,0.03); position: absolute; top: -60px; left: 40px; line-height: 1; pointer-events: none; }
+.insight-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 4vw, 42px); font-style: italic; color: white; line-height: 1.5; max-width: 720px; margin-bottom: 32px; position: relative; z-index: 1; }
+.insight-quote span { color: var(--gold-light); }
+.insight-truth { font-size: 14px; color: rgba(255,255,255,0.5); max-width: 560px; line-height: 1.8; position: relative; z-index: 1; }
+.insight-pill { display: inline-block; background: var(--gold); color: var(--deep); font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 28px; }
+
+/* BIG IDEA */
+.slide-idea { background: var(--cream); padding: 80px 10vw; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.idea-left .tagline-display { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 6vw, 68px); font-weight: 700; line-height: 1.1; color: var(--purple); }
+.idea-left .tagline-display em { font-style: italic; color: var(--gold); display: block; }
+.tagline-en { font-size: 14px; color: var(--muted); margin-top: 16px; font-style: italic; letter-spacing: 0.5px; }
+.idea-right p { font-size: 16px; line-height: 1.85; color: var(--text); margin-bottom: 20px; }
+.idea-right p strong { color: var(--purple); font-weight: 600; }
+
+/* AUDIENCE SLIDE */
+.slide-audience { background: white; padding: 80px 10vw; }
+.audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; max-width: 860px; }
+.audience-card { border-radius: 3px; padding: 32px; }
+.audience-card.primary { background: var(--purple); }
+.audience-card.secondary { background: var(--warm); border: 1px solid #e8d8c0; }
+.audience-tag { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px; }
+.audience-card.primary .audience-tag { color: var(--gold-light); }
+.audience-card.secondary .audience-tag { color: var(--gold); }
+.audience-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.audience-card.primary h3 { color: white; }
+.audience-card.secondary h3 { color: var(--purple); }
+.audience-card p { font-size: 14px; line-height: 1.75; }
+.audience-card.primary p { color: rgba(255,255,255,0.65); }
+.audience-card.secondary p { color: var(--text); }
+.audience-divider { margin-top: 36px; max-width: 860px; padding: 20px 24px; background: var(--cream); border-left: 3px solid var(--gold); border-radius: 0 3px 3px 0; }
+.audience-divider p { font-size: 14px; line-height: 1.7; color: var(--text); }
+.audience-divider strong { color: var(--purple); }
+
+/* FILM SCRIPT */
+.slide-script { background: #0f0720; padding: 80px 10vw; min-height: 100vh; }
+.script-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+.script-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: white; }
+.script-title span { color: var(--gold-light); font-style: italic; }
+.script-specs { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+.script-spec { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; text-transform: uppercase; }
+.script-spec b { color: var(--gold); font-weight: 500; }
+.scenes { display: flex; flex-direction: column; gap: 0; max-width: 820px; }
+.scene { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.06); position: relative; }
+.scene::before { content: ''; position: absolute; left: 39px; top: 0; bottom: 0; width: 1px; background: rgba(201,146,42,0.15); }
+.scene:last-child { border-bottom: none; }
+.scene-time { font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 1px; padding-top: 2px; position: relative; z-index: 1; }
+.scene-time::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); position: absolute; right: -4px; top: 4px; box-shadow: 0 0 8px rgba(201,146,42,0.5); }
+.scene-location { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+.scene-action { font-size: 15px; line-height: 1.75; color: rgba(255,255,255,0.8); }
+.scene-action em { color: var(--gold-light); font-style: normal; font-weight: 500; }
+.scene-note { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.3); font-style: italic; line-height: 1.6; }
+.script-endcard { margin-top: 48px; padding: 32px; border: 1px solid rgba(201,146,42,0.3); border-radius: 3px; text-align: center; background: rgba(201,146,42,0.05); }
+.endcard-tagline { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; font-style: italic; color: var(--gold-light); margin-bottom: 8px; }
+.endcard-brand { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 3px; text-transform: uppercase; }
+
+/* EXECUTION */
+.slide-execution { background: white; padding: 80px 10vw; }
+.exec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; max-width: 860px; }
+.exec-card { border-radius: 3px; padding: 32px; position: relative; overflow: hidden; }
+.exec-card-1 { background: var(--purple); }
+.exec-card-2 { background: var(--warm); border: 1px solid #e8d8c0; }
+.exec-card-3 { background: var(--warm); border: 1px solid #e8d8c0; }
+.exec-card-4 { background: var(--deep); }
+.exec-num { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 700; line-height: 1; margin-bottom: 16px; opacity: 0.15; position: absolute; top: 12px; right: 20px; color: white; }
+.exec-platform { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.exec-card-1 .exec-platform { color: var(--gold-light); }
+.exec-card-2 .exec-platform, .exec-card-3 .exec-platform { color: var(--gold); }
+.exec-card-4 .exec-platform { color: var(--gold-light); }
+.exec-card-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; position: relative; z-index: 1; }
+.exec-card-1 .exec-card-title, .exec-card-4 .exec-card-title { color: white; }
+.exec-card-desc { font-size: 13.5px; line-height: 1.7; position: relative; z-index: 1; }
+.exec-card-1 .exec-card-desc, .exec-card-4 .exec-card-desc { color: rgba(255,255,255,0.65); }
+.exec-card-2 .exec-card-desc, .exec-card-3 .exec-card-desc { color: var(--text); }
+
+/* COMPETITIVE */
+.slide-competitive { background: var(--cream); padding: 80px 10vw; }
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; max-width: 860px; }
+.comp-card { border-radius: 3px; padding: 28px; }
+.comp-card.theirs { background: #f0e8f8; border: 1px solid #c8a8e0; border-top: 3px solid var(--muted); }
+.comp-card.ours { background: var(--purple); border-top: 3px solid var(--gold); }
+.comp-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.comp-card.theirs .comp-label { color: var(--muted); }
+.comp-card.ours .comp-label { color: var(--gold-light); }
+.comp-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.comp-card.theirs h3 { color: var(--purple); }
+.comp-card.ours h3 { color: white; }
+.comp-card p { font-size: 13.5px; line-height: 1.7; }
+.comp-card.theirs p { color: #5a4a6a; }
+.comp-card.ours p { color: rgba(255,255,255,0.7); }
+.comp-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.comp-row-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.comp-card.theirs .comp-row-item { color: #5a4a6a; }
+.comp-card.ours .comp-row-item { color: rgba(255,255,255,0.75); }
+.comp-icon { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+.comp-winner { margin-top: 28px; max-width: 860px; padding: 20px 24px; background: var(--purple); border-radius: 3px; display: flex; align-items: center; gap: 16px; }
+.comp-winner p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+.comp-winner strong { color: var(--gold-light); }
+
+/* KPI */
+.slide-kpi { background: var(--warm); padding: 80px 10vw; }
+.kpi-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; max-width: 860px; align-items: start; }
+.why-now p { font-size: 15px; line-height: 1.85; color: var(--text); margin-bottom: 16px; }
+.why-now p strong { color: var(--purple); }
+.kpi-list { display: flex; flex-direction: column; gap: 16px; }
+.kpi-row { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; background: white; border-radius: 3px; border-left: 3px solid var(--purple); }
+.kpi-row.gold { border-left-color: var(--gold); }
+.kpi-icon { font-size: 20px; margin-top: 1px; }
+.kpi-text h4 { font-size: 13px; font-weight: 600; color: var(--purple); margin-bottom: 3px; }
+.kpi-text p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* END */
+.slide-end { background: var(--deep); align-items: center; text-align: center; padding: 80px 40px; }
+.end-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 32px; }
+.end-tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 7vw, 76px); font-weight: 700; color: white; line-height: 1.1; }
+.end-tagline em { color: var(--gold-light); font-style: italic; display: block; }
+.end-divider { width: 1px; height: 60px; background: rgba(201,146,42,0.4); margin: 36px auto; }
+.end-brand { font-size: 13px; color: rgba(255,255,255,0.3); letter-spacing: 3px; text-transform: uppercase; }
+.end-prepared { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.15); letter-spacing: 2px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<div class="nav-dots" id="navDots"></div>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide slide-cover" data-slide="0">
+  <div class="cover-label">Cadbury Dairy Milk · Campaign Presentation</div>
+  <div class="cover-title">
+    Pehli Baar
+    <em>Toh Daro Mat.</em>
+  </div>
+  <div class="cover-divider"></div>
+  <div class="cover-sub">A Campaign for Class 10 Board Exam Students</div>
+  <div class="cover-meta">Cadbury Dairy Milk &nbsp;·&nbsp; Prepared for Ogilvy India</div>
+</div>
+
+<!-- SLIDE 2: THE PROBLEM -->
+<div class="slide slide-problem" data-slide="1">
+  <div class="slide-number">01 — The Problem</div>
+  <div class="slide-heading">Class 10 boards is the first time<br>everything <em>feels real.</em></div>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <h3>The Moment</h3>
+      <p>Class 10 board exams are the first high-stakes experience in a student's life. It's the first time failure feels like a real possibility — and nobody tells them it's okay to be scared.</p>
+    </div>
+    <div class="problem-card gold-top">
+      <div class="stat-big">2Cr+</div>
+      <h3>Class 10 students appear for boards annually</h3>
+      <p>Every single one of them faces this moment for the very first time.</p>
+    </div>
+    <div class="problem-card gold-top">
+      <h3>The Cultural Narrative</h3>
+      <p>Everything around boards — family pressure, coaching centres, social media — amplifies fear, not confidence. Students are told to perform, not to feel.</p>
+    </div>
+    <div class="problem-card">
+      <h3>The Brand Gap</h3>
+      <p>No chocolate brand has ever spoken to a student <em>before</em> the result. The entire category shows up to celebrate. Nobody shows up in the fear.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: INSIGHT -->
+<div class="slide slide-insight" data-slide="2">
+  <div class="insight-pill">02 — The Insight</div>
+  <div class="insight-quote">
+    "Boards se pehle sabse zyada darr lagta hai —<br>
+    <span>result ka nahi. Failure ka."</span>
+  </div>
+  <div class="insight-truth">
+    First-time board students aren't scared of hard work. They're scared of not being enough. That fear is silent, invisible, and completely universal — yet no brand has ever acknowledged it.<br><br>
+    And behind every scared student is a parent who sees it, feels it, and doesn't know how to say anything.
+  </div>
+</div>
+
+<!-- SLIDE 4: BIG IDEA -->
+<div class="slide slide-idea" data-slide="3">
+  <div class="idea-left">
+    <div class="slide-number">03 — The Big Idea</div>
+    <div class="tagline-display">
+      Pehli Baar
+      <em>Toh Daro Mat.</em>
+    </div>
+    <div class="tagline-en">It's your first time. Don't be afraid.</div>
+  </div>
+  <div class="idea-right">
+    <p>Cadbury shows up not as a reward for success — but as a <strong>companion through the fear.</strong></p>
+    <p>Every student who's stressed before boards gets one small, sweet reminder: <strong>pehli baar hota hai. Sab ke saath.</strong> You're not alone in this.</p>
+    <p>This extends Dairy Milk's emotional equity into the most universally shared first-time experience in India — without changing what the brand stands for. It just <strong>arrives earlier in the moment.</strong></p>
+  </div>
+</div>
+
+<!-- SLIDE 5: TARGET AUDIENCE -->
+<div class="slide slide-audience" data-slide="4">
+  <div class="slide-number">04 — Target Audience</div>
+  <div class="slide-heading">Who we're talking to —<br>and <em>who's buying.</em></div>
+  <div class="audience-grid">
+    <div class="audience-card primary">
+      <div class="audience-tag">Primary — Communication Target</div>
+      <h3>The Student (15–16 yrs)</h3>
+      <p>Class 10 students appearing for their first board exam. They are the emotional core of the campaign — the ones experiencing fear, self-doubt, and pressure for the very first time. All creative, messaging, and social activations speak directly to them.</p>
+    </div>
+    <div class="audience-card secondary">
+      <div class="audience-tag">Secondary — Purchase Trigger</div>
+      <h3>The Parent (35–50 yrs)</h3>
+      <p>Parents are the ones buying Dairy Milk — but they're not the audience. They're the vehicle. The film moves them emotionally so they act: they place the chocolate on the desk. The purchase is driven by the parent, but motivated by what they see in their child.</p>
+    </div>
+  </div>
+  <div class="audience-divider">
+    <p><strong>The strategic implication:</strong> Communicate to students. The parent sees it, feels it, and buys. This is the same mechanic that made every great Cadbury film work — the brand speaks to the feeling, and the buyer follows.</p>
+  </div>
+</div>
+
+<!-- SLIDE 6: FILM SCRIPT -->
+<div class="slide slide-script" data-slide="5">
+  <div class="script-header">
+    <div>
+      <div class="slide-number" style="color: var(--gold); margin-bottom: 8px;">05 — Hero Film</div>
+      <div class="script-title">TVC Script — <span>"Pehli Baar"</span></div>
+    </div>
+    <div class="script-specs">
+      <div class="script-spec">Duration <b>60 seconds</b></div>
+      <div class="script-spec">Dialogue <b>Zero</b></div>
+      <div class="script-spec">Music <b>Original score, sparse piano</b></div>
+    </div>
+  </div>
+
+  <div class="scenes">
+    <div class="scene">
+      <div class="scene-time">0:00</div>
+      <div class="scene-body">
+        <div class="scene-location">INT. Student's bedroom — 11:48 PM</div>
+        <div class="scene-action">Close-up: a textbook, heavily annotated. A hand turns the page — slowly, uncertainly. We pull back to reveal <em>Riya, 16</em>, sitting cross-legged on her bed surrounded by notes. Her eyes are tired but she doesn't stop.</div>
+        <div class="scene-note">No music yet. Just the sound of a page turning.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-time">0:10</div>
+      <div class="scene-body">
+        <div class="scene-location">INT. Kitchen — same night</div>
+        <div class="scene-action">Her mother sits at the kitchen table, holding an old photo of Riya — younger, laughing, carefree. She stares at it. Then glances toward the room. The light is still on under the door.</div>
+        <div class="scene-note">The piano begins. Single notes. Quiet.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-time">0:18</div>
+      <div class="scene-body">
+        <div class="scene-location">INT. Bedroom — continuous</div>
+        <div class="scene-action">Riya stares at a question she can't answer. She closes her eyes. A beat. She opens her notebook to a blank page and writes nothing. Puts her pen down.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-time">0:26</div>
+      <div class="scene-body">
+        <div class="scene-location">INT. Kitchen — continuous</div>
+        <div class="scene-action">The mother opens a drawer quietly. Takes out a <em>Cadbury Dairy Milk.</em> She holds it for a moment. Then walks toward the door.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-time">0:33</div>
+      <div class="scene-body">
+        <div class="scene-location">INT. Bedroom door — continuous</div>
+        <div class="scene-action">The door opens slowly. Riya looks up. Her mother says nothing. She simply places the Dairy Milk on the desk beside the textbook. Looks at her daughter — <em>just looks</em> — and walks out, closing the door softly.</div>
+        <div class="scene-note">The music swells slightly. Still restrained.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-time">0:42</div>
+      <div class="scene-body">
+        <div class="scene-location">INT. Bedroom — continuous</div>
+        <div class="scene-action">Riya stares at the chocolate for a moment. She picks it up. Unwraps it slowly. Takes one small bite. Something shifts in her face — not joy, not relief. Just <em>steadiness.</em> She picks up her pen again.</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-time">0:50</div>
+      <div class="scene-body">
+        <div class="scene-location">EXT. Exam centre — next morning</div>
+        <div class="scene-action">Riya walks through the gates of the exam centre. Hundreds of students around her — all scared, all walking in. She pauses at the door. Breathes. And walks in with <em>a small smile.</em></div>
+        <div class="scene-note">Music fades. Silence before the title card.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="script-endcard">
+    <div class="endcard-tagline">Pehli Baar Toh Daro Mat.</div>
+    <div class="endcard-brand">Cadbury Dairy Milk</div>
+  </div>
+</div>
+
+<!-- SLIDE 7: EXECUTION -->
+<div class="slide slide-execution" data-slide="6">
+  <div class="slide-number">06 — Execution Plan</div>
+  <div class="slide-heading">Four touchpoints.<br>One emotion. <em>Before</em> the exam.</div>
+  <div class="exec-grid">
+    <div class="exec-card exec-card-1">
+      <div class="exec-num">1</div>
+      <div class="exec-platform">TV + YouTube + Instagram</div>
+      <div class="exec-card-title">Hero Film (60s)</div>
+      <div class="exec-card-desc">The Riya film. No dialogue. Parallel stories — student and parent — that meet in one quiet moment. Runs Jan–March across TV, YouTube pre-roll, and Instagram Reels. Reaches students and parents where they already are.</div>
+    </div>
+    <div class="exec-card exec-card-2">
+      <div class="exec-num">2</div>
+      <div class="exec-platform">Instagram + Reels</div>
+      <div class="exec-card-title">#PehliBaarBoards</div>
+      <div class="exec-card-desc">Students share their first-board fear — raw, unfiltered, before the exam. Cadbury reshares the most real ones. Every post is rooted in the pre-exam moment, not the result. UGC drives relatability at scale.</div>
+    </div>
+    <div class="exec-card exec-card-3">
+      <div class="exec-num">3</div>
+      <div class="exec-platform">Retail — Jan to March</div>
+      <div class="exec-card-title">Limited Edition Pack</div>
+      <div class="exec-card-desc">"Pehli Baar Toh Daro Mat" printed across the wrapper. Anonymous student confessions inside — "Mujhe bhi dar laga tha." Available before and during exam season only. A reminder on the desk, not a trophy after.</div>
+    </div>
+    <div class="exec-card exec-card-4">
+      <div class="exec-num">4</div>
+      <div class="exec-platform">Neighbourhood Kirana + Stationery Stores</div>
+      <div class="exec-card-title">Point-of-Sale Activation</div>
+      <div class="exec-card-desc">Branded shelf displays near notebooks, pens, and stationery in local stores — the exact places students shop before exams. Small posters: "Exam se pehle, ek baar." Cadbury positioned as the pre-exam companion, not a celebration.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: CAMPAIGN PERSPECTIVE -->
+<div class="slide slide-competitive" data-slide="7">
+  <div class="slide-number">07 — A Different Perspective</div>
+  <div class="slide-heading">How is it different from<br><em>The Second Boards?</em></div>
+  <div class="comp-grid">
+    <div class="comp-card theirs">
+      <div class="comp-label">Cadbury × Ogilvy — Existing</div>
+      <h3>"The Second Boards"</h3>
+      <p>Targets students reappearing for board exams — those who've already failed once. The insight is resilience: getting back up after a setback.</p>
+      <div class="comp-row">
+        <div class="comp-row-item"><span class="comp-icon">👤</span><span>Audience: Students who have <strong>already experienced</strong> boards and failed</span></div>
+        <div class="comp-row-item"><span class="comp-icon">⏱</span><span>Timing: Post-failure — the comeback story</span></div>
+        <div class="comp-row-item"><span class="comp-icon">💡</span><span>Emotion: Resilience, redemption, second chances</span></div>
+        <div class="comp-row-item"><span class="comp-icon">📍</span><span>Territory: After the result, after the fall</span></div>
+      </div>
+    </div>
+    <div class="comp-card ours">
+      <div class="comp-label">Cadbury × Ogilvy — Proposed</div>
+      <h3>"Pehli Baar Toh Daro Mat"</h3>
+      <p>Targets students facing board exams for the very first time — before the paper, before the result, before any outcome at all.</p>
+      <div class="comp-row">
+        <div class="comp-row-item"><span class="comp-icon">👤</span><span>Audience: First-timers who have <strong>never</strong> sat for boards</span></div>
+        <div class="comp-row-item"><span class="comp-icon">⏱</span><span>Timing: Pre-exam — the fear before anything happens</span></div>
+        <div class="comp-row-item"><span class="comp-icon">💡</span><span>Emotion: Fear, solidarity, quiet courage</span></div>
+        <div class="comp-row-item"><span class="comp-icon">📍</span><span>Territory: Completely unclaimed — before the exam</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="comp-winner">
+    <span style="font-size:24px">💡</span>
+    <p>Both campaigns are rooted in the same brand truth. <strong>"The Second Boards"</strong> speaks to students who've already lived through failure. <strong>"Pehli Baar"</strong> speaks to students who haven't faced it yet — a larger, younger, and emotionally untouched audience. These are not competing ideas. They cover two different moments in the same journey.</p>
+  </div>
+</div>
+
+<!-- SLIDE 9: KPIs -->
+<div class="slide slide-kpi" data-slide="8">
+  <div class="slide-number">08 — Why This Works</div>
+  <div class="slide-heading">Cadbury steps in<br><em>before</em> anyone else does.</div>
+  <div class="kpi-layout">
+    <div class="why-now">
+      <p>Every existing exam campaign — by any brand — lives after the result. This campaign lives <strong>before the first paper is even written.</strong></p>
+      <p>Cadbury has always owned real Indian moments. This is the realest one students face — and it's been empty for decades.</p>
+      <p>By showing up here, Cadbury doesn't just sell chocolate. It becomes the brand that <strong>remembered what it felt like to be scared for the first time.</strong></p>
+    </div>
+    <div class="kpi-list">
+      <div class="kpi-row">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-text">
+          <h4>Brand Love (15–18 yrs)</h4>
+          <p>Tracked via brand health tracker, pre/post campaign window Jan–March</p>
+        </div>
+      </div>
+      <div class="kpi-row gold">
+        <div class="kpi-icon">🎬</div>
+        <div class="kpi-text">
+          <h4>Film Organic Share Rate</h4>
+          <p>Emotional spread without paid amplification — the truest signal</p>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-text">
+          <h4>Limited Edition Sellthrough</h4>
+          <p>Jan–March retail window only — scarcity drives urgency</p>
+        </div>
+      </div>
+      <div class="kpi-row gold">
+        <div class="kpi-icon">📱</div>
+        <div class="kpi-text">
+          <h4>#PehliBaarBoards UGC Volume</h4>
+          <p>Pre-exam submissions + reach across Instagram and Reels</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: END -->
+<div class="slide slide-end" data-slide="9">
+  <div class="end-label">Cadbury Dairy Milk · 2026</div>
+  <div class="end-tagline">
+    Pehli Baar
+    <em>Toh Daro Mat.</em>
+  </div>
+  <div class="end-divider"></div>
+  <div class="end-brand">Cadbury Dairy Milk</div>
+  <div class="end-prepared">Prepared for Ogilvy India · Account Executive Application</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth' });
+    navDots.appendChild(dot);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = parseInt(entry.target.dataset.slide);
+        document.querySelectorAll('.nav-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
